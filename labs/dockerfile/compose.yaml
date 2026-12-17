@@ -1,0 +1,5 @@
+services:
+  web:
+    image: ${WEB_IMAGE:-navi8torlab/hello-web:1.0}
+    ports:
+      - "127.0.0.1:8080:80"
