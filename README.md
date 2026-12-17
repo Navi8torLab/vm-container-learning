@@ -1,6 +1,6 @@
 # Virtual Machines & Containers
 
-**Navi8torLab · Learn • Experiment • Automate**
+**Navi8torLab · Learn • Experiment • Automate · v4.0**
 
 A concise, practical infrastructure guide for system administrators, DevOps and platform engineers. Examples assume Linux with Docker Engine and the Compose plugin; Docker Desktop on Windows/macOS runs Linux containers through a Linux VM.
 
@@ -185,11 +185,20 @@ docker compose down
 
 **Answers:** 1) A VM virtualizes hardware; containers use the host kernel. 2) Image = package; container = instance. 3) No, publish a port or configure routing/proxy access. 4) All configured host interfaces by default versus loopback only. 5) Compose creates a network with Docker DNS. 6) It remains until explicitly removed.
 
+## 8. Linux container internals
+
+Explore the [Linux container internals chapter](docs/linux-container-internals.md) to understand namespace types, cgroup v2 resource limits, system calls, veth pairs, Linux bridges and a complete packet walk through the shared kernel.
+
+![How containers communicate through the Linux kernel](diagrams/10-container-kernel-packet-flow.png)
+
+Practice on a native Linux host using the [kernel networking inspection lab](labs/kernel-networking/README.md): inspect namespace IDs and cgroup files, trace TCP traffic with tcpdump, and verify that containers share a kernel.
+
 ## Repository contents
 
 ~~~text
 vm-container-learning/
 ├── README.md
+├── VERSION
 ├── diagrams/
 │   ├── 01-vm-vs-container.png
 │   ├── 02-vm-network.png
@@ -197,14 +206,20 @@ vm-container-learning/
 │   ├── 04-docker-network.png
 │   ├── 05-docker-compose.png
 │   ├── 06-dockerfile-annotated.png
-│   └── 07-navi8torlab-registry.png
+│   ├── 07-navi8torlab-registry.png
+│   ├── 08-linux-namespace-isolation.png
+│   ├── 09-linux-cgroups-resource-control.png
+│   └── 10-container-kernel-packet-flow.png
 ├── docs/
-│   └── dockerfile-and-registries.md
+│   ├── dockerfile-and-registries.md
+│   └── linux-container-internals.md
 ├── labs/
 │   ├── dockerfile/
-│   └── compose/
+│   ├── compose/
+│   └── kernel-networking/
 └── tools/
-    └── generate_diagrams.py
+    ├── generate_diagrams.py
+    └── generate_kernel_diagrams.py
 ~~~
 
 ## References
